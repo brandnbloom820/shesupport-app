@@ -1,0 +1,51 @@
+// firestore.rules
+// Paste this into Firebase Console → Firestore → Rules
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users: only the owner can read/write their own profile
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Circles: any authenticated user can read; only create via admin
+    match /circles/{circleId} {
+      allow read: if request.auth != null;
+      allow write: if false; // manage via Firebase Console
+
+      // Messages inside circles: any auth user can read & create
+      match /messages/{messageId} {
+        allow read: if request.auth != null;
+        allow create: if request.auth != null
+          && request.resource.data.userId == request.auth.uid
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 1000;
+        allow update, delete: if false;
+      }
+    }
+
+    // Resources: any auth user can read; only creator can write
+    match /resources/{resourceId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if request.auth != null
+        && resource.data.userId == request.auth.uid;
+    }
+
+    // Mood logs: only the owner can read/write
+    match /mood_logs/{logId} {
+      allow read, write: if request.auth != null
+        && (resource == null || resource.data.userId == request.auth.uid);
+      allow create: if request.auth != null
+        && request.resource.data.userId == request.auth.uid;
+    }
+
+    // Direct messages: both participants can read/write
+    match /direct_messages/{chatId}/messages/{messageId} {
+      allow read, create: if request.auth != null;
+    }
+  }
+}

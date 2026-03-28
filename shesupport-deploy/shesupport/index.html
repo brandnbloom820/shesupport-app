@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>SheSupport – Supporting Her, Empowering Us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- ═══ AUTH SCREEN ═══ -->
+<div id="screen-auth" class="screen active">
+  <div class="auth-bg">
+    <div class="auth-blob blob1"></div>
+    <div class="auth-blob blob2"></div>
+    <div class="auth-blob blob3"></div>
+  </div>
+  <div class="auth-container">
+    <div class="auth-logo-wrap">
+      <img src="assets/logo.png" alt="SheSupport" class="auth-logo"/>
+      <p class="auth-tagline">Supporting Her, Empowering Us</p>
+    </div>
+    <div class="card auth-card">
+      <div class="tab-group">
+        <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+        <button class="tab-btn" onclick="switchTab('signup')">Join Us</button>
+      </div>
+      <div id="signup-extras" style="display:none">
+        <label class="anon-row">
+          <input type="checkbox" id="anon-check"/> <span>Stay Anonymous 🎭</span>
+        </label>
+        <div id="name-field">
+          <input class="inp" type="text" placeholder="Your name (optional)" id="signup-name"/>
+        </div>
+        <select class="inp" id="signup-stage">
+          <option value="">My journey… 🌱</option>
+          <option>Pregnant</option>
+          <option>Postpartum</option>
+          <option>Single Mom</option>
+        </select>
+      </div>
+      <input class="inp" type="email" placeholder="Email address" id="auth-email"/>
+      <input class="inp" type="password" placeholder="Password" id="auth-pass"/>
+      <button class="btn-primary btn-full" id="auth-btn" onclick="doLogin()">Welcome Back 🤍</button>
+      <div class="auth-or">
+        <span>Or sign in with</span>
+        <span class="link-teal" onclick="doLogin()">📱 Phone OTP</span>
+      </div>
+      <p class="auth-note">🔒 Always anonymous-friendly. Your safety first.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ APP SHELL ═══ -->
+<div id="screen-app" class="screen" style="display:none">
+
+  <!-- Notification Bar -->
+  <div class="notif-bar">
+    <span>🤍 You are not alone — <strong>316 moms</strong> are here with you right now</span>
+  </div>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <img src="assets/logo.png" alt="SheSupport" class="header-logo"/>
+    <div class="header-right">
+      <button class="icon-btn" title="Notifications">🔔</button>
+      <div class="avatar" onclick="navigate('profile')">🌷</div>
+    </div>
+  </header>
+
+  <!-- Screens -->
+  <main id="main-content">
+
+    <!-- HOME -->
+    <div id="view-home" class="view active-view">
+      <div class="view-pad">
+        <div class="greeting-section">
+          <p class="greeting-sub">Good morning ☀️</p>
+          <h1 class="greeting-h1">You are not alone, mama.</h1>
+          <div class="quote-card">
+            <p>"Every expert was once a beginner. Every pro was once an amateur. Every icon was once an unknown." 🌸</p>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-chip"><span class="stat-num">316</span><span class="stat-lbl">Moms Online</span></div>
+          <div class="stat-chip"><span class="stat-num">12</span><span class="stat-lbl">Active Circles</span></div>
+          <div class="stat-chip"><span class="stat-num">94</span><span class="stat-lbl">Items Shared</span></div>
+        </div>
+
+        <div class="home-grid">
+          <div class="home-card coral-card" onclick="navigate('circles')">
+            <span class="hc-icon">🤝</span>
+            <h3>Support Circles</h3>
+            <p>Chat with moms who get it</p>
+          </div>
+          <div class="home-card teal-card" onclick="navigate('share')">
+            <span class="hc-icon">💌</span>
+            <h3>Share & Request Help</h3>
+            <p>Give or receive resources</p>
+          </div>
+          <div class="home-card lav-card" onclick="navigate('calm')">
+            <span class="hc-icon">🧠</span>
+            <h3>Calm Mind</h3>
+            <p>Breathe. Reflect. Reset.</p>
+          </div>
+          <div class="home-card danger-card" onclick="navigate('emergency')">
+            <span class="hc-icon">🚨</span>
+            <h3>Emergency Help</h3>
+            <p>Immediate support lines</p>
+          </div>
+        </div>
+
+        <div class="card checkin-card">
+          <h3 class="checkin-title">Daily Check-in 🌙</h3>
+          <p class="checkin-sub">How are you feeling today?</p>
+          <div class="mood-row">
+            <button class="mood-chip" onclick="navigate('calm')">😊 Good</button>
+            <button class="mood-chip" onclick="navigate('calm')">😔 Low</button>
+            <button class="mood-chip" onclick="navigate('calm')">😰 Anxious</button>
+            <button class="mood-chip" onclick="navigate('calm')">💭 Thinking</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CIRCLES -->
+    <div id="view-circles" class="view">
+      <div class="view-pad">
+        <h1 class="view-title">Support Circles 🤝</h1>
+        <p class="view-sub">Find your people. You belong here.</p>
+        <div class="circle-list">
+          <div class="card circle-card" onclick="openChat('new-moms','New Moms','🌸',142)">
+            <div class="circle-icon" style="background:#FFCDD2">🌸</div>
+            <div class="circle-info">
+              <h3>New Moms</h3>
+              <p>For moms with babies 0–12 months</p>
+              <div class="online-dot"><span class="dot green"></span> 142 moms active</div>
+            </div>
+            <span class="chevron">›</span>
+          </div>
+          <div class="card circle-card" onclick="openChat('single-moms','Single Moms','💪',98)">
+            <div class="circle-icon" style="background:#B2EBF2">💪</div>
+            <div class="circle-info">
+              <h3>Single Moms</h3>
+              <p>You are stronger than you know</p>
+              <div class="online-dot"><span class="dot green"></span> 98 moms active</div>
+            </div>
+            <span class="chevron">›</span>
+          </div>
+          <div class="card circle-card" onclick="openChat('mental-health','Mental Health','🧠',76)">
+            <div class="circle-icon" style="background:#EDE7F6">🧠</div>
+            <div class="circle-info">
+              <h3>Mental Health</h3>
+              <p>Safe space to talk & heal</p>
+              <div class="online-dot"><span class="dot green"></span> 76 moms active</div>
+            </div>
+            <span class="chevron">›</span>
+          </div>
+        </div>
+        <div class="card suggest-card">
+          <span style="font-size:28px">✨</span>
+          <h3>Request a new circle?</h3>
+          <p>We'll create a space just for your community</p>
+          <button class="btn-ghost">Suggest a Circle</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAT -->
+    <div id="view-chat" class="view chat-view">
+      <div class="chat-header">
+        <button class="back-btn" onclick="navigate('circles')">← Back</button>
+        <div class="chat-title-row">
+          <span id="chat-icon" style="font-size:24px">🌸</span>
+          <div>
+            <div id="chat-name" class="chat-name">New Moms</div>
+            <div id="chat-meta" class="chat-meta">142 moms • Real-time chat</div>
+          </div>
+        </div>
+      </div>
+      <div id="chat-messages" class="chat-messages"></div>
+      <div class="chat-input-area">
+        <label class="anon-row small"><input type="checkbox" id="chat-anon"/> <span>Send anonymously 🎭</span></label>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" class="chat-inp" placeholder="Share with love… 💕" onkeydown="if(event.key==='Enter') sendMsg()"/>
+          <button class="send-btn" onclick="sendMsg()">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHARE -->
+    <div id="view-share" class="view">
+      <div id="share-feed">
+        <div class="view-pad">
+          <div class="view-header-row">
+            <div><h1 class="view-title">Share & Help 💌</h1><p class="view-sub">Resources from moms, for moms</p></div>
+            <button class="btn-primary" onclick="showPostForm()">+ Share</button>
+          </div>
+          <div class="resource-list">
+            <div class="card resource-card">
+              <div class="res-icon" style="background:#FFCDD2">👶</div>
+              <div class="res-info">
+                <div class="res-top"><h3>Baby clothes bundle (0–3m)</h3><span class="badge donate">Donate</span></div>
+                <p>10 onesies, 5 sleepers, all washed. Free to a loving home!</p>
+                <div class="res-footer"><span class="res-user">by MamaGrace</span><button class="btn-ghost sm">Message 💬</button></div>
+              </div>
+            </div>
+            <div class="card resource-card">
+              <div class="res-icon" style="background:#B2EBF2">🤱</div>
+              <div class="res-info">
+                <div class="res-top"><h3>Nursing pillow & pump</h3><span class="badge swap">Swap</span></div>
+                <p>Swap for any newborn feeding supplies. DM me!</p>
+                <div class="res-footer"><span class="res-user">by TiredButTrying</span><button class="btn-ghost sm">Message 💬</button></div>
+              </div>
+            </div>
+            <div class="card resource-card">
+              <div class="res-icon" style="background:#EDE7F6">🛻</div>
+              <div class="res-info">
+                <div class="res-top"><h3>Double stroller</h3><span class="badge donate">Donate</span></div>
+                <p>My twins outgrew it. Pick up only, NW area.</p>
+                <div class="res-footer"><span class="res-user">by JoyfulMom_T</span><button class="btn-ghost sm">Message 💬</button></div>
+              </div>
+            </div>
+          </div>
+          <div class="card request-card">
+            <span style="font-size:26px">🙏</span>
+            <h3>Need something?</h3>
+            <p>Ask the community — moms love to help</p>
+            <button class="btn-primary" onclick="showPostForm()">Request an Item</button>
+          </div>
+        </div>
+      </div>
+      <div id="share-form" style="display:none">
+        <div class="view-pad">
+          <button class="back-btn" onclick="hidePostForm()">← Back</button>
+          <h1 class="view-title">Share Something 💌</h1>
+          <div class="card" style="padding:24px">
+            <label class="field-label">What are you sharing?</label>
+            <input class="inp" type="text" placeholder="e.g. Baby clothes, Stroller, Diapers..."/>
+            <label class="field-label">Description</label>
+            <textarea class="inp textarea" placeholder="Tell other moms about it..."></textarea>
+            <label class="field-label">Type</label>
+            <div class="type-toggle">
+              <button class="type-btn active" onclick="setType(this,'Donate')">🎁 Donate</button>
+              <button class="type-btn" onclick="setType(this,'Swap')">🔄 Swap</button>
+            </div>
+            <div class="photo-upload">
+              <span style="font-size:28px">📷</span>
+              <p>Add a photo (optional)</p>
+            </div>
+            <button class="btn-secondary btn-full" onclick="hidePostForm()">Post to Community 🌸</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CALM MIND -->
+    <div id="view-calm" class="view">
+      <div id="calm-mood" class="calm-step view-pad">
+        <h1 class="view-title">Calm Mind 🧠</h1>
+        <p class="view-sub">How are you feeling right now?</p>
+        <div class="mood-grid">
+          <div class="mood-card" style="background:#EDE7F6;border-color:#C3AED620" onclick="selectMood('overthinking')">
+            <span>💭</span><h3>Overthinking</h3>
+          </div>
+          <div class="mood-card" style="background:#FFCDD2;border-color:#FF8A8020" onclick="selectMood('anxious')">
+            <span>😰</span><h3>Anxious</h3>
+          </div>
+          <div class="mood-card" style="background:#BBDEFB;border-color:#90CAF920" onclick="selectMood('low')">
+            <span>😔</span><h3>Feeling Low</h3>
+          </div>
+          <div class="mood-card" style="background:#B2EBF2;border-color:#6EC6CA20" onclick="selectMood('okay')">
+            <span>😊</span><h3>I'm Okay</h3>
+          </div>
+        </div>
+      </div>
+
+      <div id="calm-okay" class="calm-step view-pad" style="display:none;text-align:center;padding-top:60px">
+        <div style="font-size:64px;margin-bottom:16px">🌸</div>
+        <h1 class="view-title">That's beautiful.</h1>
+        <p class="view-sub" style="font-size:16px;line-height:1.7">You are doing so well, mama. Keep shining. 🌟</p>
+        <button class="btn-primary" style="margin-top:32px" onclick="resetCalm()">Check In Again</button>
+      </div>
+
+      <div id="calm-options" class="calm-step view-pad" style="display:none">
+        <h1 class="view-title">You're not alone 🤍</h1>
+        <p class="view-sub">What would help most right now?</p>
+        <div class="options-list">
+          <div class="card option-card" onclick="showCalmStep('breath')">
+            <div class="opt-icon" style="background:#EDE7F6">🌬</div>
+            <div><h3>2-Min Breathing</h3><p>Animated breathing guide</p></div>
+            <span class="chevron">›</span>
+          </div>
+          <div class="card option-card" onclick="showCalmStep('journal')">
+            <div class="opt-icon" style="background:#FFCDD2">📝</div>
+            <div><h3>Thought Dump</h3><p>Write it all out, safely</p></div>
+            <span class="chevron">›</span>
+          </div>
+          <div class="card option-card" onclick="navigate('circles')">
+            <div class="opt-icon" style="background:#B2EBF2">💬</div>
+            <div><h3>Talk to Someone</h3><p>Join a Support Circle</p></div>
+            <span class="chevron">›</span>
+          </div>
+        </div>
+        <button class="back-btn" style="margin-top:16px" onclick="resetCalm()">← Back</button>
+      </div>
+
+      <div id="calm-breath" class="calm-step view-pad" style="display:none;text-align:center">
+        <button class="back-btn" onclick="showCalmStep('options')">← Back</button>
+        <h1 class="view-title">Breathing Space 🌬</h1>
+        <p class="view-sub">Follow the circle. Breathe slowly.</p>
+        <div class="breath-ring-wrap">
+          <div id="breath-ring" class="breath-ring">
+            <span id="breath-label">Ready</span>
+          </div>
+        </div>
+        <div id="breath-count" class="breath-count"></div>
+        <button id="breath-start-btn" class="btn-secondary" style="margin-top:24px" onclick="startBreath()">Begin Breathing</button>
+        <div id="breath-done" style="display:none;margin-top:24px">
+          <h2 style="color:#3D2C2C;font-family:'Dancing Script',cursive">Well done 💙</h2>
+          <button class="btn-ghost" style="margin-top:12px" onclick="showCalmStep('options')">Back to options</button>
+        </div>
+      </div>
+
+      <div id="calm-journal" class="calm-step view-pad" style="display:none">
+        <button class="back-btn" onclick="showCalmStep('options')">← Back</button>
+        <h1 class="view-title">Thought Dump 📝</h1>
+        <p class="view-sub">Just write. No one is watching. It all stays private.</p>
+        <textarea id="journal-text" class="inp textarea tall" placeholder="What's on your mind today? Let it all out…"></textarea>
+        <button id="journal-save-btn" class="btn-secondary btn-full" style="margin-top:12px" onclick="saveJournal()">Save to my journal 💜</button>
+        <div id="journal-saved" class="saved-msg" style="display:none">✅ Saved safely. You did great.</div>
+      </div>
+    </div>
+
+    <!-- EMERGENCY -->
+    <div id="view-emergency" class="view">
+      <div class="view-pad">
+        <div style="text-align:center;margin-bottom:28px">
+          <div style="font-size:52px">🛟</div>
+          <h1 class="view-title" style="margin-top:8px">You Are Safe Here</h1>
+          <p class="view-sub">Reach out. Help is just one call away.</p>
+        </div>
+        <div class="card emergency-main-card">
+          <h2>🚨 I Need Immediate Help</h2>
+          <p>Tap to call Women's Helpline now</p>
+          <a href="tel:181" class="btn-danger btn-full">📞 Call 181 Now</a>
+        </div>
+        <div class="helpline-list">
+          <div class="card helpline-card">
+            <div class="hl-icon coral-bg">👩</div>
+            <div class="hl-info"><h3>Women Helpline</h3><span class="hl-num coral-text">181</span></div>
+            <a href="tel:181" class="btn-ghost sm">Call</a>
+          </div>
+          <div class="card helpline-card">
+            <div class="hl-icon blue-bg">🚔</div>
+            <div class="hl-info"><h3>Police Emergency</h3><span class="hl-num blue-text">100</span></div>
+            <a href="tel:100" class="btn-ghost sm">Call</a>
+          </div>
+          <div class="card helpline-card">
+            <div class="hl-icon teal-bg">🧠</div>
+            <div class="hl-info"><h3>Mental Health Line</h3><span class="hl-num teal-text">1800-599-0019</span></div>
+            <a href="tel:18005990019" class="btn-ghost sm">Call</a>
+          </div>
+        </div>
+        <div class="card" style="background:#EDE7F6;text-align:center;line-height:1.8;margin-top:16px;font-family:'Nunito',sans-serif;color:#3D2C2C">
+          💜 You are <strong>not</strong> a burden.<br/>Asking for help is an act of courage.<br/>We are proud of you.
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div id="view-profile" class="view">
+      <div class="view-pad">
+        <div class="profile-top">
+          <div class="profile-avatar">🌷</div>
+          <h2 class="profile-name" id="profile-name">Priya M.</h2>
+          <p class="profile-since">Postpartum · Joined Feb 2025</p>
+          <div class="profile-badges">
+            <span class="badge donate">Postpartum</span>
+            <span class="badge swap">New Moms Circle</span>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-chip"><span class="stat-num">3</span><span class="stat-lbl">Circles</span></div>
+          <div class="stat-chip"><span class="stat-num">7</span><span class="stat-lbl">Posts</span></div>
+          <div class="stat-chip"><span class="stat-num">12</span><span class="stat-lbl">Items Shared</span></div>
+        </div>
+        <div class="card settings-card">
+          <p class="settings-label">SETTINGS</p>
+          <div class="setting-row">
+            <div><strong>Anonymous Mode 🎭</strong><p>Hide your name in circles</p></div>
+            <div class="toggle" id="anon-toggle" onclick="toggleAnon()"><div class="toggle-knob"></div></div>
+          </div>
+          <div class="setting-row">
+            <div><strong>🔔 Notifications</strong><p>Gentle daily reminders</p></div>
+          </div>
+          <div class="setting-row" style="border:none">
+            <div><strong>🔒 Privacy & Safety</strong><p>Manage your data</p></div>
+          </div>
+        </div>
+        <button class="btn-logout btn-full" onclick="doLogout()">Sign Out</button>
+        <p style="text-align:center;margin-top:20px;font-size:12px;color:#B09090;font-family:'Nunito',sans-serif">SheSupport v1.0 · Made with 💕 for moms</p>
+        <div style="text-align:center;margin-top:8px">
+          <img src="assets/logo.png" alt="SheSupport" style="height:40px;opacity:0.4"/>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Bottom Tab Bar -->
+  <nav class="tab-bar">
+    <button class="tab-item active" id="tab-home" onclick="navigate('home')">
+      <span>🏠</span><span>Home</span><div class="tab-dot"></div>
+    </button>
+    <button class="tab-item" id="tab-circles" onclick="navigate('circles')">
+      <span>🤝</span><span>Circles</span><div class="tab-dot"></div>
+    </button>
+    <button class="tab-item" id="tab-share" onclick="navigate('share')">
+      <span>💌</span><span>Share</span><div class="tab-dot"></div>
+    </button>
+    <button class="tab-item" id="tab-profile" onclick="navigate('profile')">
+      <span>👤</span><span>Profile</span><div class="tab-dot"></div>
+    </button>
+  </nav>
+
+</div><!-- end app shell -->
+
+<script src="js/app.js"></script>
+</body>
+</html>
